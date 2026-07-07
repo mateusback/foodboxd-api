@@ -1,0 +1,14 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.idea/
+.vs/
+*.DotSettings.user
+
+## Secrets
+appsettings.*.local.json
+
+## Docker
+foodboxd_pgdata/

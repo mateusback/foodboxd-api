@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: foodboxd-postgres
+    environment:
+      POSTGRES_USER: foodboxd
+      POSTGRES_PASSWORD: foodboxd
+      POSTGRES_DB: foodboxd
+    ports:
+      - "5432:5432"
+    volumes:
+      - foodboxd_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodboxd -d foodboxd"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  foodboxd_pgdata:

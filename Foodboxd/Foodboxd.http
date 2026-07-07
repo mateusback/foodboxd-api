@@ -1,0 +1,6 @@
+@Foodboxd_HostAddress = http://localhost:5227
+
+GET {{Foodboxd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
